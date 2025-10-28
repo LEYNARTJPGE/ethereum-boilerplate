@@ -16,6 +16,14 @@ import NativeBalance from "components/NativeBalance";
 import "./style.css";
 import QuickStart from "components/QuickStart";
 import Contract from "components/Contract/Contract";
+import Dashboard from "components/RealEstate/Dashboard";
+import PropertyList from "components/RealEstate/PropertyList";
+import PropertyForm from "components/RealEstate/PropertyForm";
+import PropertyDetails from "components/RealEstate/PropertyDetails";
+import PaymentList from "components/RealEstate/PaymentList";
+import PaymentForm from "components/RealEstate/PaymentForm";
+import BuyerList from "components/RealEstate/BuyerList";
+import { initializeSampleData } from "./utils/dataManager";
 const { Header } = Layout;
 
 const styles = {
@@ -50,6 +58,8 @@ const App = () => {
 
   useEffect(() => {
     if (isAuthenticated && !isWeb3Enabled && !isWeb3EnableLoading) enableWeb3();
+    // Initialize sample data on first load
+    initializeSampleData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated, isWeb3Enabled]);
 
@@ -68,28 +78,19 @@ const App = () => {
               width: "100%",
               justifyContent: "center",
             }}
-            defaultSelectedKeys={["quickstart"]}
+            defaultSelectedKeys={["dashboard"]}
           >
-            <Menu.Item key="quickstart">
-              <NavLink to="/quickstart">🚀 Quick Start</NavLink>
+            <Menu.Item key="dashboard">
+              <NavLink to="/realestate/dashboard">🏠 Dashboard</NavLink>
             </Menu.Item>
-            <Menu.Item key="contract">
-              <NavLink to="/contract">📄 Contract</NavLink>
+            <Menu.Item key="properties">
+              <NavLink to="/realestate/properties">🏘️ Properties</NavLink>
             </Menu.Item>
-            <Menu.Item key="wallet">
-              <NavLink to="/wallet">👛 Wallet</NavLink>
+            <Menu.Item key="payments">
+              <NavLink to="/realestate/payments">💰 Payments</NavLink>
             </Menu.Item>
-            <Menu.Item key="dex">
-              <NavLink to="/1inch">🏦 Dex</NavLink>
-            </Menu.Item>
-            <Menu.Item key="balances">
-              <NavLink to="/erc20balance">💰 Balances</NavLink>
-            </Menu.Item>
-            <Menu.Item key="transfers">
-              <NavLink to="/erc20transfers">💸 Transfers</NavLink>
-            </Menu.Item>
-            <Menu.Item key="nft">
-              <NavLink to="/nftBalance">🖼 NFT Balance</NavLink>
+            <Menu.Item key="buyers">
+              <NavLink to="/realestate/buyers">👥 Buyers</NavLink>
             </Menu.Item>
           </Menu>
           <div style={styles.headerRight}>
@@ -107,6 +108,30 @@ const App = () => {
         </Header>
         <div style={styles.content}>
           <Switch>
+            <Route exact path="/realestate/dashboard">
+              <Dashboard />
+            </Route>
+            <Route exact path="/realestate/properties">
+              <PropertyList />
+            </Route>
+            <Route exact path="/realestate/properties/new">
+              <PropertyForm />
+            </Route>
+            <Route exact path="/realestate/properties/edit/:id">
+              <PropertyForm />
+            </Route>
+            <Route exact path="/realestate/properties/:id">
+              <PropertyDetails />
+            </Route>
+            <Route exact path="/realestate/payments">
+              <PaymentList />
+            </Route>
+            <Route exact path="/realestate/payments/new">
+              <PaymentForm />
+            </Route>
+            <Route exact path="/realestate/buyers">
+              <BuyerList />
+            </Route>
             <Route path="/quickstart">
               <QuickStart />
             </Route>
@@ -131,10 +156,8 @@ const App = () => {
             <Route path="/nonauthenticated">
               <>Please login using the "Authenticate" button</>
             </Route>
-            {/* <Redirect from="/" to="/wallet" /> */}
           </Switch>
-          <Redirect to="/quickstart" />
-          {/* {isAuthenticated ? <Redirect to="/quickstart" /> : <Redirect to="/nonauthenticated" />} */}
+          <Redirect to="/realestate/dashboard" />
         </div>
       </Layout>
     </Router>
